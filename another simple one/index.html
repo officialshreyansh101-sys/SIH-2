@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Classroom & Timetable Scheduler</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Login Page -->
+    <div id="loginPage" class="card active">
+      <h2> Login</h2>
+      <input type="text" id="fullname" placeholder="Enter Your Full Name" />
+      <input type="text" id="username" placeholder="Enter Username" autocomplete="username"/>
+      <input type="password" id="password" placeholder="Enter Password" autocomplete="current-password"/>
+      <button id="loginBtn">Login</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="card hidden">
+      <div class="topbar">
+        <h2 id="welcomeTitle"> Timetable Scheduler</h2>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+
+      <!-- Timetable Controls -->
+      <div class="row">
+        <button id="genBtn">Generate Timetable</button>
+        <select id="periodsSelect" title="Periods per day">
+          <option value="5">5 Periods</option>
+          <option value="6" selected>6 Periods</option>
+          <option value="7">7 Periods</option>
+        </select>
+        <select id="daysSelect" title="Days per week">
+          <option value="5" selected>Mon–Fri</option>
+          <option value="6">Mon–Sat</option>
+        </select>
+      </div>
+
+      <!-- Timetable -->
+      <div id="timetable" class="timetable hidden" aria-live="polite"></div>
+
+      <!-- Online Classroom -->
+      <div class="online-section">
+        <h3>💻 Online Classes</h3>
+        <div class="video-box">
+          <a href="https://www.youtube.com/watch?v=hdAW3ng8gx0&list=PLF_7kfnwLFCGnyrRfiT8251OrVqJzHnBM" 
+             target="_blank" 
+             class="video-link">
+             ▶ Open Online Classroom
+          </a>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="notes">
+        <h3>📝 Notes</h3>
+        <textarea id="notesBox" placeholder="Write your notes here..."></textarea>
+        <div class="row">
+          <button id="saveNotesBtn">Save Notes</button>
+          <span id="savedMsg" class="saved hidden">✅ Notes saved!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
